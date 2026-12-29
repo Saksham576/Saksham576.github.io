@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Saksham Tiwari</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Saksham Tiwari, first-year BTech student at IIT Bombay. Campus Daily, AI projects, films, awards and contact details.">
+<meta property="og:title" content="Saksham Tiwari">
+<meta property="og:description" content="First-year BTech student at IIT Bombay who builds AI products and makes films.">
+<meta property="og:image" content="https://saksham576.github.io/img/share.jpg">
+<meta name="theme-color" content="#12123a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232c31c9'/%3E%3Crect y='28' width='32' height='4' fill='%23ffd7a3'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='17' fill='%23fff' text-anchor='middle'%3EST%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="menu" aria-label="Main">
+  <a class="me" href="#home">Saksham Tiwari</a>
+  <a class="t" href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
+  <a class="t" href="#projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Projects</a>
+  <a class="t" href="#films"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM10 9v6l5-3z"/></svg>Films</a>
+  <a class="t" href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1-5 15-5 16 0"/></svg>About</a>
+  <a class="t" href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>Contact</a>
+  <a class="btn cv" href="Saksham-Tiwari-resume.pdf">Résumé</a>
+</nav>
+
+<main id="homepage">
+<header class="hero" id="home">
+  <div class="top">
+    <h1>Saksham Tiwari</h1>
+    <p>First-year BTech student at IIT Bombay. I build AI products people use, and I make films.</p>
+  </div>
+  <div class="scene">
+    <picture><source id="tall" media="(max-width:900px)" srcset="img/campus-tall.webp"><img id="wide" src="img/campus.webp" width="2400" height="1350" alt="A 3D campus beside a lake, with a sign on each building" fetchpriority="high"></picture>
+    <a href="#campus-daily" style="--x:14.7%;--y:49.2%;--w:14.7%;--h:7%;--px:13%;--py:40.8%;--pw:42.2%">Campus Daily</a>
+    <a href="#education" style="--x:12.2%;--y:59.6%;--w:14.3%;--h:7%;--px:5.2%;--py:48%;--pw:41.2%">Education</a>
+    <a href="#projects" style="--x:42.7%;--y:59.5%;--w:11.5%;--h:7%;--px:33.4%;--py:66.9%;--pw:33%">Projects</a>
+    <a href="#about" style="--x:66.5%;--y:48.4%;--w:14.1%;--h:7%;--px:50%;--py:48.4%;--pw:40.5%">Awards</a>
+    <a href="#films" style="--x:74.1%;--y:25.2%;--w:13.1%;--h:7.2%;--px:56.4%;--py:30.2%;--pw:37.7%">Films</a>
+  </div>
+  <button class="sun" id="sun" type="button"><i></i><span>See it by day</span></button>
+</header>
+<script>
+{
+  const hero = document.getElementById('home'), sun = document.getElementById('sun');
+  const show = day => {
+    hero.classList.toggle('day', day);
+    document.getElementById('tall').srcset = day ? 'img/campus-day-tall.webp' : 'img/campus-tall.webp';
+    document.getElementById('wide').src = day ? 'img/campus-day.webp' : 'img/campus.webp';
+    sun.lastElementChild.textContent = day ? 'See it at night' : 'See it by day';
+  };
+  // Opens in daylight when it is day in Mumbai.
+  const hour = new Date(Date.now() + 330 * 60000).getUTCHours();
+  show(hour >= 6 && hour < 18);
+  sun.addEventListener('click', () => show(!hero.classList.contains('day')));
+}
+</script>
+
+<section class="quick" aria-label="At a glance">
+  <a href="#campus-daily"><b>1,000+</b><span>students signed in to my campus app</span></a>
+  <a href="#films"><b>16M+</b><span>views on my AI Shorts channel</span></a>
+  <a href="#about"><b>Finalist</b><span>and technical award at a UN ESCAP hackathon</span></a>
+  <a href="#education"><b>95.4%</b><span>in class 12, and 95.2% in class&nbsp;10</span></a>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <a class="lead" href="#campus-daily">
+    <div><h3>Campus Daily</h3><p>The whole IIT Bombay day on one page: notices, timetable, deadlines, mess menu, clubs and a map.</p><span class="go">See the project</span></div>
+    <figure class="phones"><img src="img/app-home.webp" width="640" height="1382" alt="Campus Daily home screen"><img src="img/app-map.webp" width="480" height="1036" alt="Campus Daily campus map"></figure>
+  </a>
+  <div class="tiles">
+    <a href="#trl-assessor"><img src="img/trl-page.webp" width="834" height="716" loading="lazy" alt="A report page with the deciding sentence highlighted"><div><h3>TRL Assessor</h3><p>Judges how ready an invention is for real use, and shows its evidence.</p><span class="go">See the project</span></div></a>
+    <a href="#ruko"><img src="img/ruko.webp" width="616" height="510" loading="lazy" alt="Ruko's barrier down on a scam message"><div><h3>Ruko</h3><p>Checks messages, links and UPI requests for scam signs.</p><span class="go">Try it</span></div></a>
+    <a href="#foreman"><img src="img/foreman-tile.webp" width="1000" height="716" loading="lazy" alt="Foreman's report on late submittals"><div><h3>Foreman</h3><p>A construction agent that asks a person before it sends anything.</p><span class="go">See the project</span></div></a>
+  </div>
+  <div class="more">
+    <div><h3>Campus Mail Digest</h3><p>Scores and summarises campus circulars with Gemini and Apps Script.</p></div>
+    <div><h3>SEO audit workflow</h3><p>An n8n automation that sends a weekly report to Telegram and Google Sheets.</p></div>
+  </div>
+</section>
+
+<section class="films" id="films">
+  <h2>Films</h2>
+  <p class="lede">Tap one to watch it with sound.</p>
+  <div class="reel" id="reel"></div>
+  <div class="two">
+    <div><h3>NexusPulse Studio</h3><p>My one-person studio, started in September 2026. It makes launch films, product demos and 3D visuals for software startups. These films are self-initiated, for brands I made up.</p><div class="acts"><a class="btn" href="https://nexuspulsetech.com">See the studio</a></div></div>
+    <div><h3>HopiPol</h3><p>My AI-generated YouTube Shorts channel. It passed 16M views and 28K subscribers in 90 days.</p></div>
+  </div>
+</section>
+
+<section class="awards" id="about">
+  <h2>Awards</h2>
+  <ul>
+    <li><h3>Technical award and finalist</h3><p>2nd APCTT (UN ESCAP) Hackathon 2026, on AI for Technology Readiness. I entered as a solo team, with <a href="#trl-assessor">TRL Assessor</a>.</p></li>
+    <li><h3>Qualified for the national finals</h3><p>Techfest Zero Code, after a top 15 finish at the Mumbai zonals.</p></li>
+  </ul>
+</section>
+
+<section id="education">
+  <h2>Education</h2>
+  <div class="marks">
+    <div><h3>Indian Institute of Technology Bombay</h3><p>BTech in Metallurgical Engineering and Materials Science, 2026 to 2030</p></div>
+    <div><b>95.4%</b><span>Class 12</span></div>
+    <div><b>95.2%</b><span>Class 10</span></div>
+  </div>
+  <div class="more">
+    <div><h3>On campus</h3><p>Competitions team at Techfest, night concerts team at Mood Indigo, and events and PR for E‑Summit ’26 with E‑Cell. Member of Team OverDrive for XLR8 2026 at the Electronics &amp; Robotics Club.</p></div>
+    <div><h3>Tools I use</h3><p>Python, TypeScript, Next.js, Supabase, Apps Script, n8n and MCP for building. Gemini, Claude, Veo and Google Flow for AI. Remotion and DaVinci Resolve for video.</p></div>
+  </div>
+</section>
+</main>
+
+<article class="page" id="campus-daily" hidden>
+  <section class="head">
+    <a class="crumb" href="#projects">All projects</a>
+    <h2 tabindex="-1">Campus Daily</h2>
+    <p class="lede">IIT Bombay students get 40 to 60 emails a day. Campus Daily turns them, and everything else on campus, into one page that is about you.</p>
+    <dl class="meta"><div><dt>My part</dt><dd>Founder: product, engineering, alumni partnerships</dd></div><div><dt>Started</dt><dd>October 2026, with three other students</dd></div><div><dt>Built with</dt><dd>Next.js, Supabase, Gemini</dd></div></dl>
+    <div class="acts"><a class="btn" href="https://campusdaily.in">Open campusdaily.in</a></div>
+  </section>
+  <section class="blue"><div class="trio"><img src="img/app-home.webp" width="640" height="1382" loading="lazy" alt="Home: tomorrow's exam with its room and seat, then what comes later"><img src="img/app-map.webp" width="480" height="1036" loading="lazy" alt="Map of the campus with food, hostels and classes"><img src="img/app-explore.webp" width="480" height="1036" loading="lazy" alt="Explore: clubs, fests, councils, departments and hostels"></div></section>
+  <section><dl class="nums"><div><dt>students signed in within weeks of launch</dt><dd>1,000+</dd></div><div><dt>page views</dt><dd>46,000+</dd></div><div><dt>questions answered by its assistant</dt><dd>1,200+</dd></div></dl></section>
+  <section class="dark"><h2>What it does</h2><div class="duo">
+    <div><h3>Puts the next thing first</h3><p>The home page leads with what matters now: an exam tomorrow, its room, and your seat.</p></div>
+    <div><h3>Reads the notices for you</h3><p>Each notice is scored for your department, year, division and hostel, so the ones about you rise.</p></div>
+    <div><h3>Keeps the timetable right</h3><p>Cancelled classes and room changes are picked out of notices and put into your week.</p></div>
+    <div><h3>Answers campus questions</h3><p>Ask about seats, past papers or the mess, and the assistant answers.</p></div>
+  </div></section>
+  <section class="next"><a href="#projects">All projects</a><a href="#trl-assessor">Next: TRL Assessor</a></section>
+</article>
+
+<article class="page" id="trl-assessor" hidden>
+  <section class="head">
+    <a class="crumb" href="#projects">All projects</a>
+    <h2 tabindex="-1">TRL Assessor</h2>
+    <p class="lede">Technology transfer officers judge how ready an invention is, on a scale from 1 to 9. This reads the technical reports, suggests a level, and shows the sentence behind every finding.</p>
+    <dl class="meta"><div><dt>My part</dt><dd>Everything, as a solo team</dd></div><div><dt>Made for</dt><dd>2nd APCTT (UN ESCAP) Hackathon 2026</dd></div><div><dt>Result</dt><dd>Technical award and finalist</dd></div></dl>
+  </section>
+  <section class="shot"><figure><picture><source media="(max-width:700px)" srcset="img/trl-page.webp"><img src="img/trl-desk.webp" width="1920" height="1245" alt="The officer's desk: suggested level 5 of 9, the report page with its deciding sentence highlighted, and the checklist"></picture><figcaption>The officer’s desk, with a made-up report and a sample result.</figcaption></figure></section>
+  <section class="blue"><h2>How a case moves</h2><div class="duo">
+    <div><h3>The developer uploads</h3><p>One to three reports go in. An assessment comes back with a level and a finding for each of 12 criteria.</p></div>
+    <div><h3>The gaps are listed</h3><p>It says what the reports still need to show to reach the next level.</p></div>
+    <div><h3>The officer checks</h3><p>Every finding opens the original page. Changing one needs a reason.</p></div>
+    <div><h3>A person signs off</h3><p>AI suggestions, developer statements and the officer’s judgement stay labelled apart, on screen and in the final report.</p></div>
+  </div></section>
+  <section><h2>Why it can be trusted</h2><p class="lede">A finding marked “met” without a quotation is flagged. So is one passage used to prove several criteria. These checks are plain rules, not AI.</p><p style="margin-top:16px;color:var(--soft)">The AI assessment itself came from the hackathon’s official server. I built everything around it. 246 automatic checks test the app.</p></section>
+  <section class="next"><a href="#projects">All projects</a><a href="#ruko">Next: Ruko</a></section>
+</article>
+
+<article class="page" id="ruko" hidden>
+  <section class="head">
+    <a class="crumb" href="#projects">All projects</a>
+    <h2 tabindex="-1">Ruko</h2>
+    <p class="lede">Ruko means “stop”. It checks a message, link or UPI request for the signs of a scam before you pay. This is the real checker, so try it.</p>
+    <div class="try">
+      <form id="ruko-form"><label for="ruko-text">Got a message asking for money?</label><textarea id="ruko-text" maxlength="4000"></textarea><button class="btn">Check it</button><div class="eg" id="ruko-eg"></div></form>
+      <div class="out" id="ruko-out" aria-live="polite"></div>
+    </div>
+    <p style="margin-top:14px;color:var(--soft);font-size:16px">It runs in your browser and sends nothing anywhere.</p>
+    <div class="acts"><a class="btn" href="https://saksham576.github.io/ruko/">Open the full site</a><a class="btn line" href="https://github.com/Saksham576/ruko">Read the code</a></div>
+  </section>
+  <section class="dark"><h2>How it works</h2><div class="duo">
+    <div><h3>Rules you can read</h3><p>15 rules for wording, plus checks on links and payment requests. Each finding shows the words that gave it away and names its source.</p></div>
+    <div><h3>English, Hindi and Hinglish</h3><p>Scam messages mix languages, so the rules do too.</p></div>
+    <div><h3>Other sites can ask it</h3><p>It publishes an open agent network, so another site’s AI agent can check a payment before making it.</p></div>
+    <div><h3>It never says “safe”</h3><p>A new scam can pass every rule. When Ruko finds nothing, it says exactly that.</p></div>
+  </div><p style="margin-top:32px;color:var(--soft)">Made for the Open Agentic Web Challenge, with help from Claude.</p></section>
+  <section class="next"><a href="#projects">All projects</a><a href="#foreman">Next: Foreman</a></section>
+</article>
+
+<article class="page" id="foreman" hidden>
+  <section class="head">
+    <a class="crumb" href="#projects">All projects</a>
+    <h2 tabindex="-1">Foreman</h2>
+    <p class="lede">Give it a construction job in plain English. It finds the data, drafts the emails, follows up for days, and asks a person before anything is sent outside the team.</p>
+    <dl class="meta"><div><dt>Built by</dt><dd>Saksham Tiwari and Roneet</dd></div><div><dt>Made for</dt><dd>Kaya AI Grand Challenge, students division</dd></div><div><dt>Built with</dt><dd>TypeScript, MCP, Claude and Gemini</dd></div></dl>
+    <div class="acts"><a class="btn" href="https://github.com/Saksham576/kaya-foreman">Read the code</a></div>
+  </section>
+  <section class="shot"><figure><picture><source media="(max-width:700px)" srcset="img/foreman-tile.webp"><img src="img/foreman.webp" width="1475" height="1000" alt="Foreman's dashboard with its report on late submittals, each finding with a confidence and sources"></picture><figcaption>The dashboard, replaying a recorded run on made-up project data.</figcaption></figure></section>
+  <section class="blue"><h2>One job, eight days</h2><p class="lede">“Chase every submittal more than a week late, update the log as vendors reply, and tell me which ones put the schedule at risk.”</p>
+    <ol class="days">
+      <li><b>11 January</b><p>Finds the late items and drafts six emails to vendors. Each one waits for approval.</p></li>
+      <li><b>Mid-run</b><p>The program is crashed on purpose. It restarts, sees which email already went out, and doesn’t send it twice.</p></li>
+      <li><b>13 January</b><p>A vendor submits one item. Foreman updates the log.</p></li>
+      <li><b>14 to 18 January</b><p>Follows up with three vendors, and works out which delays move a milestone.</p></li>
+      <li><b>18 January</b><p>Reports back. All 31 source references in the report are checked by code before anyone reads it.</p></li>
+    </ol></section>
+  <section><h2>How well it did</h2><dl class="nums" style="margin-top:28px"><div><dt>checks passed across six test jobs, run on Gemini 3 Flash</dt><dd>40 of 43</dd></div><div><dt>model cost of the recorded job</dt><dd>$0.10</dd></div></dl><p class="lede">The tests include a vendor email that tries to trick the AI into approving things. Foreman passed all three checks on that one.</p></section>
+  <section class="next"><a href="#projects">All projects</a><a href="#campus-daily">Next: Campus Daily</a></section>
+</article>
+
+<section class="contact" id="contact">
+  <h2>Write to me</h2>
+  <a class="mail" href="mailto:saksham90485@gmail.com">saksham90485@gmail.com</a>
+  <div class="acts"><button class="btn" id="copy" type="button">Copy email</button><a class="btn line" href="https://www.linkedin.com/in/sakshamtiwari-ai">LinkedIn</a><a class="btn line" href="https://github.com/Saksham576">GitHub</a><a class="btn line" href="Saksham-Tiwari-resume.pdf">Résumé (PDF)</a></div>
+</section>
+<footer>Saksham Tiwari, Mumbai. The campus is a 3D scene from Campus Daily, not an exact model of IIT Bombay.</footer>
+
+<dialog id="player" aria-labelledby="player-name"><div class="bar"><span id="player-name"></span><button class="btn" type="button" id="player-close">Close</button></div><video controls playsinline></video></dialog>
+<script src="site.js"></script>
+<script type="module" src="ruko.js"></script>
+</body>
+</html>
