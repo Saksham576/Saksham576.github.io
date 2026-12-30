@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Unbroken</title>
+<meta name="claude:search" content="Unbroken is a calm browser puzzle game about the South Indian kolam, a floor drawing made with one line of rice flour. The player taps gaps between dots, every tap repeats in symmetry, and many coloured lines must become one. Twelve mornings follow one life, and there is a free drawing mode. 3D courtyard, lamps, sunrise and shadows.">
+<meta name="description" content="A puzzle about the South Indian kolam. Turn many lines into one, every morning, for a lifetime.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%235a2a1c'/%3E%3Cpath d='M16 4c5 6 5 6 12 12c-7 6-7 6-12 12c-5-6-5-6-12-12c7-6 7-6 12-12z' fill='none' stroke='%23fff3df' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%23fff3df'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Arima;src:url(f/arima-latin-500-normal.woff2);unicode-range:U+0-2FF,U+2000-206F}
+@font-face{font-family:Arima;src:url(f/arima-tamil-500-normal.woff2);unicode-range:U+B80-BFF}
+@font-face{font-family:Catamaran;font-weight:400;src:url(f/catamaran-latin-400-normal.woff2)}
+@font-face{font-family:Catamaran;font-weight:500;src:url(f/catamaran-latin-500-normal.woff2)}
+:root{--flour:#fff3df;--dim:#e3cdb4;--turmeric:#f4b52a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#1a1216;color:var(--flour);font:500 18px/1.4 Catamaran,sans-serif;-webkit-user-select:none;user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;min-height:44px}
+button:focus-visible{outline:2px solid var(--turmeric);outline-offset:3px;border-radius:4px}
+[hidden]{display:none!important}
+.layer{position:fixed;inset:0;pointer-events:none;transition:opacity .7s;padding:max(18px,env(safe-area-inset-top)) max(26px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(26px,env(safe-area-inset-left))}
+.layer button{pointer-events:auto}
+.off{opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+.layer,#sub{text-shadow:0 1px 10px #1a0d0acc,0 0 2px #1a0d0a}
+#title{display:flex;flex-direction:column;justify-content:flex-end;gap:14px;background:linear-gradient(75deg,#160d10e8 0,#160d1099 38%,transparent 62%)}
+h1{font:500 clamp(58px,11vw,136px)/.92 Arima,serif;margin:0;letter-spacing:-.025em}
+#title .ta{font:500 clamp(22px,2.6vw,32px)/1 Arima;color:var(--turmeric)}
+#title p{margin:0;max-width:27em;color:var(--dim);font-weight:400}
+.row{display:flex;gap:12px 26px;align-items:center;flex-wrap:wrap}
+.main{background:var(--flour);color:#4a1f14;padding:9px 30px 7px;border-radius:4px;font-size:21px;text-shadow:none}
+.main:hover{background:#fff}
+.txt{border-bottom:1.5px solid #fff3df66}.txt:hover{border-color:var(--flour)}
+#days{display:flex;flex-wrap:wrap;gap:2px}
+#days button{min-width:40px;color:var(--dim)}#days button.done{color:var(--turmeric)}#days button:hover{color:#fff}
+#hud{background:linear-gradient(200deg,#160d1066,transparent 24%),linear-gradient(160deg,#160d1088,transparent 24%);display:flex;justify-content:space-between;align-items:flex-start}
+#where b{display:block;font:500 28px/1.1 Arima}
+#where{white-space:nowrap}#where span{color:var(--dim);font-weight:400}
+#tools{display:flex;flex-direction:column;align-items:flex-end}
+#foot{position:fixed;left:0;right:0;bottom:0;padding:40px 24px max(18px,env(safe-area-inset-bottom));text-align:center;background:linear-gradient(transparent,#160d10a8);pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:6px;transition:opacity .6s}
+#foot button{pointer-events:auto}
+#sub{font:500 clamp(19px,2.1vw,26px)/1.35 Arima;max-width:31em;min-height:1.35em;transition:opacity .5s;text-wrap:balance}
+#count{color:var(--dim);font-weight:400}#count b{color:var(--flour);font-weight:500}
+#next{opacity:0;visibility:hidden;transition:opacity .8s}#next.on{opacity:1;visibility:visible}
+#free{position:fixed;left:26px;top:96px;display:flex;flex-direction:column;align-items:flex-start;pointer-events:auto}
+#free button{color:var(--dim);min-height:38px}#free button.on{color:var(--turmeric)}
+#free hr{width:26px;border:0;height:8px;margin:0}
+@media(max-width:700px){html,body{font-size:16px}#title{background:linear-gradient(transparent 20%,#160d10e0 62%)}#tools{flex-flow:row wrap;justify-content:flex-end;gap:0 14px;max-width:210px}#free{top:auto;bottom:120px;left:16px}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="A courtyard floor with a dot pattern. Tap a gap between two dots to join or part the line."></canvas>
+<section id="title" class="layer">
+  <div class="ta" lang="ta">கோலம்</div>
+  <h1>Unbroken</h1>
+  <p>In South India the day starts with a kolam: one line of rice flour, drawn around every dot at the door. Here are twelve mornings from one life.</p>
+  <div class="row"><button class="main" id="play">Begin</button><button class="txt" id="freeBtn">Draw freely</button></div>
+  <div id="days" aria-label="Choose a morning"></div>
+</section>
+<section id="hud" class="layer off">
+  <div id="where"><b></b><span></span></div>
+  <div id="tools"><button id="undo">Undo</button><button id="reset">Start over</button><button id="hint">Show me one</button><button id="save" hidden>Save picture</button><button id="mute">Sound off</button><button id="home">Leave</button></div>
+</section>
+<div id="free" hidden></div>
+<div id="foot" class="off"><div id="sub" aria-live="polite"></div><div id="count" aria-live="polite"></div><button class="main" id="next">Next morning</button></div>
+<script type="module" src="game.js"></script>
+</body>
+</html>
